@@ -1,0 +1,77 @@
+AIM:
+To construct a Python program using the Multi Layer Perceptron (MLP) algorithm
+to determine whether breast cancer is malignant or benign based on tabulated
+medical data.
+
+PROCEDURE:
+1. Import the required Python libraries.
+2. Load the breast cancer dataset from sklearn.datasets.
+3. Split the dataset into training and testing data.
+4. Standardize the input features using StandardScaler.
+5. Create the MLP classifier model.
+6. Train the model using training data.
+7. Predict the output using test data.
+8. Evaluate the model using accuracy score and confusion matrix.
+9. Display the classification results.
+
+PROGRAM:
+
+```
+import pandas as pd
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+# Load breast cancer dataset
+data = load_breast_cancer()
+# Create DataFrame
+X = pd.DataFrame(data.data, columns=data.feature_names)
+y = pd.Series(data.target)
+# Display first few rows
+print("Sample Data:")
+print(X.head())
+# Split dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.2,
+random_state=42
+)
+# Feature scaling
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+# Create MLP model
+mlp = MLPClassifier(
+hidden_layer_sizes=(30, 30),
+max_iter=1000,
+activation='relu',
+solver='adam',
+random_state=42
+)
+# Train the model
+mlp.fit(X_train, y_train)
+# Predict test data
+y_pred = mlp.predict(X_test)
+# Model evaluation
+accuracy = accuracy_score(y_test, y_pred)
+print("\nAccuracy:", accuracy)
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+# Predict a single sample
+sample = X_test[0].reshape(1, -1)
+prediction = mlp.predict(sample)
+if prediction[0] == 0:
+print("\nPrediction: Malignant Cancer")
+else:
+print("\nPrediction: Benign Cancer")
+```
+
+OUTPUT:
+
+
+RESULT:
+Thus, an ANN with MLP is constructed and trained to predict the Brest cancer using
+python.
